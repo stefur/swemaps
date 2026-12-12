@@ -77,7 +77,7 @@ def get_path(map_type: BuiltinMap) -> Path:
         )
 
     with resources.as_file(
-        resources.files(__package__).joinpath(f"data/{map_type}.parquet")
+        resources.files("swemaps").joinpath(f"data/{map_type}.parquet")
     ) as path:
         return path
 
