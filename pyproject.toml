@@ -27,11 +27,6 @@ dependencies = [
 [project.urls]
 Repository = "https://github.com/stefur/swemaps"
 
-[project.optional-dependencies]
-geojson = [
-    "geoarrow-rust-io>=0.3.0,<0.4.0",
-]
-
 [build-system]
 requires = ["hatchling", "versioningit"]
 build-backend = "hatchling.build"
@@ -56,7 +51,6 @@ nox = [
 ]
 tests = [
     "syrupy>=5.1.0",
-    "geoarrow-rust-io>=0.3.0,<0.4.0",
     "geopandas>=1.0.1",
     "pyarrow>=17.0.0",
 ]

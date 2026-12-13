@@ -9,7 +9,7 @@ import pytest
 from geopandas import GeoDataFrame
 from pyarrow import Table
 
-from swemaps.utils import MapNotFound, fetch_map, get_path, table_to_geojson
+from swemaps.utils import MapNotFound, fetch_map, get_path
 
 map_shapes = [("lan", (21, 3)), ("kommun", (290, 3)), ("fa", (60, 6))]
 
@@ -28,16 +28,6 @@ def test_pyarrow(map_type, shape):
     tbl = pq.read_table(get_path(map_type))
     assert isinstance(tbl, Table)
     assert tbl.shape == shape
-
-
-@pytest.mark.parametrize("map_type", [item[0] for item in map_shapes])
-def test_geojson(snapshot, map_type):
-    """GeoJSON output should match expected"""
-    tbl = pq.read_table(get_path(map_type))
-
-    geojson = table_to_geojson(tbl)
-
-    assert geojson == snapshot
 
 
 @pytest.mark.parametrize("invalid_map_type", [None, True, "", 3.14, (1, 2, 3)])

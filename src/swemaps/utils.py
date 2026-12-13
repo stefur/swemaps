@@ -1,13 +1,10 @@
 from importlib import resources
 from pathlib import Path
-from typing import TYPE_CHECKING, Literal, get_args
+from typing import Literal, get_args
 
 from pooch import Pooch
 
 from ._fetcher import _map_fetcher
-
-if TYPE_CHECKING:
-    from arro3.core.types import ArrowStreamExportable
 
 BuiltinMap = Literal["lan", "kommun", "fa"]
 ExtraMap = Literal["valdistrikt_2022", "regso", "deso"]
@@ -80,38 +77,6 @@ def get_path(map_type: BuiltinMap) -> Path:
         resources.files("swemaps").joinpath(f"data/{map_type}.parquet")
     ) as path:
         return path
-
-
-def table_to_geojson(table: "ArrowStreamExportable") -> dict:
-    """
-    Convert an Arrow tabular object to GeoJSON format using `geoarrow-rust-io`.
-
-    This convenience function wraps `geoarrow.rust.io.write_geojson` to perform the conversion.
-    For details on supported object types, see:
-    https://geoarrow.org/geoarrow-rs/python/latest/api/io/functions/#geoarrow.rust.io.write_geojson
-
-    Parameters
-    ----------
-    table : ArrowStreamExportable
-        An Arrow tabular object containing geospatial data.
-    """
-    import io
-    import json
-
-    try:
-        from geoarrow.rust.io import write_geojson
-
-    except ModuleNotFoundError:
-        raise ModuleNotFoundError(
-            "geoarrow-rust-io is required to use this function."
-        ) from None
-
-    with io.BytesIO() as buffer:
-        write_geojson(table, buffer)
-        buffer.seek(0)
-        geojson = buffer.read().decode("utf-8")
-
-    return json.loads(geojson)
 
 
 def fetch_map(
