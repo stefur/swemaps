@@ -8,18 +8,18 @@ keywords = ["geoparquet", "maps", "geoarrow", "pyarrow", "geopandas", "sweden", 
 classifiers = [
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3 :: Only",   
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 authors = [
     { name = "Stefan Furne", email = "stefan@furne.net" }
 ]
 
 readme = "README.md"
-requires-python = ">= 3.10"
+requires-python = ">= 3.11"
 dependencies = [
     "pooch>=1.9.0",
 ]
