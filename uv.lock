@@ -1070,7 +1070,16 @@ dev = [
     { name = "nox" },
     { name = "nox-uv" },
     { name = "pyarrow" },
-    { name = "pytest" },
+    { name = "syrupy" },
+]
+nox = [
+    { name = "nox" },
+    { name = "nox-uv" },
+]
+tests = [
+    { name = "geoarrow-rust-io" },
+    { name = "geopandas" },
+    { name = "pyarrow" },
     { name = "syrupy" },
 ]
 
@@ -1086,10 +1095,19 @@ dev = [
     { name = "geoarrow-rust-io", specifier = ">=0.3.0,<0.4.0" },
     { name = "geopandas", specifier = ">=1.0.1" },
     { name = "nox", specifier = ">=2026.8.10" },
-    { name = "nox-uv", specifier = ">=0.7.0" },
+    { name = "nox-uv", specifier = ">=0.8.0" },
     { name = "pyarrow", specifier = ">=17.0.0" },
-    { name = "pytest", specifier = ">=8.3.3" },
-    { name = "syrupy", specifier = ">=4.8.0" },
+    { name = "syrupy", specifier = ">=5.1.0" },
+]
+nox = [
+    { name = "nox", specifier = ">=2026.8.10" },
+    { name = "nox-uv", specifier = ">=0.8.0" },
+]
+tests = [
+    { name = "geoarrow-rust-io", specifier = ">=0.3.0,<0.4.0" },
+    { name = "geopandas", specifier = ">=1.0.1" },
+    { name = "pyarrow", specifier = ">=17.0.0" },
+    { name = "syrupy", specifier = ">=5.1.0" },
 ]
 
 [[package]]
