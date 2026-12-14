@@ -1,10 +1,15 @@
+from __future__ import annotations
+
 from importlib import resources
 from pathlib import Path
-from typing import Literal, get_args
+from typing import TYPE_CHECKING, Any, Literal, get_args
 
 from pooch import Pooch
 
 from ._fetcher import _map_fetcher
+
+if TYPE_CHECKING:
+    import pyarrow as pa
 
 BuiltinMap = Literal["lan", "kommun", "fa"]
 ExtraMap = Literal["valdistrikt_2022", "regso", "deso"]
@@ -110,3 +115,55 @@ def fetch_map(
 
     path = _map_fetcher.fetch(f"{name}.parquet")
     return Path(path)
+
+
+def table_to_geojson(table: pa.Table) -> dict[str, Any]:
+    """
+    Convert a pyarrow table to GeoJSON format using `geoarrow-pyarrow`.
+
+    Parameters
+    ----------
+    table: pyarrow.Table
+        A table containing geospatial data.
+    """
+    import json
+
+    try:
+        import geoarrow.pyarrow as ga
+        import pyarrow as pa
+    except ModuleNotFoundError:
+        raise ModuleNotFoundError(
+            "table_to_geojson needs the 'geojson' extra: pip install swemaps[geojson]"
+        ) from None
+
+    # Find the geometry column from the GeoParquet metadata
+    metadata = table.schema.metadata or {}
+    geometry_column = json.loads(metadata.get(b"geo", b"{}")).get(
+        "primary_column", "geometry"
+    )
+
+    geom = table[geometry_column].combine_chunks()
+
+    # Plain binary columns need to be marked as WKB first
+    if not isinstance(geom.type, pa.ExtensionType):
+        geom = ga.wkb().wrap_array(geom)
+
+    # Every geometry becomes a MultiPolygon
+    native = ga.as_geoarrow(
+        geom, coord_type=ga.CoordType.INTERLEAVED, promote_multi=True
+    )
+    coordinates = native.storage.to_pylist()
+
+    properties = table.drop_columns([geometry_column]).to_pylist()
+
+    return {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "properties": props,
+                "geometry": {"type": "MultiPolygon", "coordinates": coords},
+            }
+            for props, coords in zip(properties, coordinates)
+        ],
+    }

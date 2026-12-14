@@ -9,7 +9,7 @@ import pytest
 from geopandas import GeoDataFrame
 from pyarrow import Table
 
-from swemaps.utils import MapNotFound, fetch_map, get_path
+from swemaps.utils import MapNotFound, fetch_map, get_path, table_to_geojson
 
 map_shapes = [("lan", (21, 3)), ("kommun", (290, 3)), ("fa", (71, 6))]
 
@@ -49,3 +49,13 @@ def test_valid_fetch(mock_fetch, tmp_path):
 
     assert isinstance(result, Path)
     assert result == tmp_path / "valdistrikt_2022.parquet"
+
+
+@pytest.mark.parametrize("map_type", [item[0] for item in map_shapes])
+def test_geojson(snapshot, map_type):
+    """GeoJSON output should match expected"""
+    tbl = pq.read_table(get_path(map_type))
+
+    geojson = table_to_geojson(tbl)
+
+    assert geojson == snapshot
