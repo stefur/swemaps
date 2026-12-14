@@ -157,7 +157,9 @@ skane = px.choropleth(
     title="Skåne municipalities",
 )
 
-skane.update_layout(coloraxis_colorbar=dict(len=0.3, thickness=15), margin=dict(l=20, r=20, t=40, b=20))
+skane.update_layout(
+    coloraxis_colorbar=dict(len=0.3, thickness=15), margin=dict(l=20, r=20, t=40, b=20)
+)
 
 skane.show()
 ```
