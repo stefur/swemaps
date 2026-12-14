@@ -55,17 +55,17 @@ can plot.
     │ ---            ┆ ---        │
     │ str            ┆ i64        │
     ╞════════════════╪════════════╡
-    │ Upplands Väsby ┆ 465        │
-    │ Vallentuna     ┆ 624        │
-    │ Österåker      ┆ 646        │
-    │ Värmdö         ┆ 207        │
-    │ Järfälla       ┆ 139        │
+    │ Upplands Väsby ┆ 894        │
+    │ Vallentuna     ┆ 191        │
+    │ Österåker      ┆ 463        │
+    │ Värmdö         ┆ 487        │
+    │ Järfälla       ┆ 251        │
     │ …              ┆ …          │
-    │ Luleå          ┆ 184        │
-    │ Piteå          ┆ 47         │
-    │ Boden          ┆ 832        │
-    │ Haparanda      ┆ 709        │
-    │ Kiruna         ┆ 635        │
+    │ Luleå          ┆ 853        │
+    │ Piteå          ┆ 785        │
+    │ Boden          ┆ 727        │
+    │ Haparanda      ┆ 346        │
+    │ Kiruna         ┆ 214        │
     └────────────────┴────────────┘
 
 Use Plotly to create a choropleth using the dataframe and GeoJSON
@@ -107,10 +107,7 @@ print(kommuner.schema)
 
     kommun_kod: string
     kommun: string
-    geometry: binary
-      -- field metadata --
-      ARROW:extension:metadata: '{}'
-      ARROW:extension:name: 'geoarrow.wkb'
+    geometry: extension<geoarrow.wkb<WkbType>>
     -- schema metadata --
     geo: '{"version":"2.0.0","primary_column":"geometry","columns":{"geometry' + 118
     description: 'Simple municipality boundaries of Sweden, suitable for them' + 10
@@ -151,9 +148,7 @@ skane = px.choropleth(
     title="Skåne municipalities",
 )
 
-skane.update_layout(
-    coloraxis_colorbar=dict(x=0.75, xanchor="left", len=0.3, thickness=15)
-)
+skane.update_layout(coloraxis_colorbar=dict(len=0.3, thickness=15), margin=dict(l=20, r=20, t=40, b=20))
 
 skane.show()
 ```
