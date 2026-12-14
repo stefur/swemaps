@@ -1,7 +1,7 @@
 [project]
 name = "swemaps"
 dynamic = ["version"]
-description = "Maps of Sweden in GeoParquet for easy usage."
+description = "Maps of Sweden in GeoParquet."
 license = "MIT"
 repository = "https://github.com/stefur/swemaps/"
 keywords = ["geoparquet", "maps", "geoarrow", "pyarrow", "geopandas", "sweden", "choropleth"]
@@ -50,6 +50,11 @@ dev = [
     "swemaps[geojson]",
     {include-group = "nox"},
     {include-group = "tests"},
+    "kaleido>=1.5.2",
+    "plotly>=7.2.0",
+    "plotnine>=0.15.9",
+    "polars>=2.2.0",
+    "quarto>=0.1.0",
 ]
 nox = [
     "nox>=2026.8.10",

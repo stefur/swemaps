@@ -1,0 +1,267 @@
+---
+format: gfm
+jupyter: python3
+---
+
+# swemaps
+
+Maps of Sweden in [GeoParquet](https://github.com/opengeospatial/geoparquet).
+
+The parquets have been created from files published by:
+
+- [Statistics
+  Sweden](https://www.scb.se/hitta-statistik/regional-statistik-och-kartor/regionala-indelningar/)
+
+- [The Swedish Agency for Economic and Regional
+  Growth](https://tillvaxtverket.se/tillvaxtverket/statistikochanalys/statistikomregionalutveckling/regionalaindelningar/faregioner.1799.html)
+
+- [Swedish Election
+  Authority](https://www.val.se/valresultat/riksdag-region-och-kommun/2022/radata-och-statistik.html)
+
+The map data includes counties, municipalities, electoral districts and FA
+regions. The original geometries have been transformed from SWEREF 99 TM
+(EPSG:3006) to WGS 84 longitude/latitude (OGC:CRS84) for better out-of-the-box
+compatibility with interactive and web-based toolkits such as Folium and Plotly.
+The column names have also been somewhat sanitized (e.g. `KnKod` ->
+`kommun_kod`).
+
+The package gets you the file path so that you can load it with your prefered
+tool, for example PyArrow or GeoPandas. An extra convenience function is
+included to quickly convert a PyArrow Table object to GeoJSON.
+
+Made for Python with inspiration from
+[swemaps2](https://github.com/filipwastberg/swemaps2).
+
+## PyArrow example with Plotly
+
+```{python}
+#| label: setup-image-generation
+#| echo: false
+
+# Use static images, this requires Chrome/Chromium
+import plotly.io as pio
+
+pio.renderers.default = "png"
+```
+
+Load the map for the specified type.
+
+```{python}
+#| label: load-municipalities
+
+import plotly.express as px
+import pyarrow.parquet as pq
+import swemaps
+
+kommuner = pq.read_table(swemaps.get_path("kommun"))
+
+# Use the convenience function to turn the Table object into GeoJSON
+geojson = swemaps.table_to_geojson(kommuner)
+```
+
+Here's a dataframe with municipalities and some random values that we can plot.
+
+```{python}
+#| label: create-df
+#| echo: false
+
+import polars as pl
+import numpy as np
+
+df = pl.DataFrame(
+    {
+        "kommun": kommuner["kommun"],
+        "some_value": np.random.randint(size=len(kommuner["kommun"]), low=1, high=1000),
+    }
+)
+
+print(df)
+```
+
+Use Plotly to create a choropleth using the dataframe and GeoJSON
+
+```{python}
+#| label: plot-municipalities
+
+fig = px.choropleth(
+    df,
+    geojson=geojson,
+    color="some_value",
+    locations="kommun",
+    featureidkey="properties.kommun",
+    projection="mercator",
+    color_continuous_scale="Viridis",
+    fitbounds="locations",
+    basemap_visible=False,
+)
+
+# Make the color bar a little nicer and smaller
+fig.update_layout(
+    coloraxis_colorbar=dict(x=0.75, xanchor="left", len=0.3, thickness=15)
+)
+
+fig.show()
+```
+
+You might want to subset the map of municipalities for a specific county or a
+group of counties. Since the geometry is loaded as a PyArrow table the filter
+operation is straightforward.
+
+```{python}
+#| label: print-schema
+
+import pyarrow.compute as pc
+
+print(kommuner.schema)
+```
+
+From checking out the schema we can use the `kommun_kod` to filter.
+
+```{python}
+#| label: prepare-skane-plot
+
+# County code for Skåne is 12
+kommuner_skane = kommuner.filter(pc.starts_with(pc.field("kommun_kod"), "12"))
+
+
+geojson_skane = swemaps.table_to_geojson(kommuner_skane)
+```
+
+You could also use list comprehension on the GeoJSON to filter it.
+
+```{python}
+#| label: alternative-geojson
+
+geojson["features"] = [
+    feature
+    for feature in geojson["features"]
+    if feature["properties"]["kommun_kod"].startswith("12")
+]
+```
+
+Anyway, now we can plot Skåne.
+
+```{python}
+#| label: plot-skane
+
+skane = px.choropleth(
+    df,
+    geojson=geojson_skane,
+    color="some_value",
+    locations="kommun",
+    featureidkey="properties.kommun",
+    projection="mercator",
+    color_continuous_scale="Thermal",
+    fitbounds="locations",
+    basemap_visible=False,
+    title="Skåne municipalities",
+)
+
+skane.update_layout(
+    coloraxis_colorbar=dict(x=0.75, xanchor="left", len=0.3, thickness=15)
+)
+
+skane.show()
+```
+
+## GeoPandas and plotnine
+
+Another possibility is to load the GeoParquet into a GeoDataFrame.
+
+```{python}
+#| label: geopandas-plotnine
+
+import geopandas as gpd
+
+gdf = gpd.read_parquet(swemaps.get_path("lan"))
+
+print(gdf.head())
+```
+
+And we can also have a quick look.
+
+```{python}
+#| label: gdf-plot
+
+gdf.plot()
+```
+
+For best results with `plotnine` you can either reproject to SWEREF 99 TM or set
+the aspect ratio in `coord_fixed()`. A ratio of around 1.96 to 1.98 should be
+near optimal.
+
+```{python}
+#| label: plotnine-plot
+
+from plotnine import (
+    ggplot,
+    aes,
+    geom_map,
+    coord_fixed,
+    scale_fill_cmap,
+    theme,
+    element_blank,
+    element_rect,
+)
+
+# Insert some random values
+gdf["some_value"] = np.random.randint(1, 600, size=len(gdf["lan"]))
+
+# Reproject back to SWEREF 99 TM
+gdf = gdf.to_crs("EPSG:3006")
+
+plot = (
+    ggplot(gdf, aes(fill="some_value"))
+    + geom_map(show_legend=False)
+    + coord_fixed()  # Or skip the reprojection above and set ratio manually here
+    + scale_fill_cmap("YlGnBu")
+    + theme(
+        axis_ticks=element_blank(),
+        panel_background=element_rect(fill="white"),
+        axis_text_x=element_blank(),
+        axis_text_y=element_blank(),
+    )
+)
+```
+
+```{python}
+#| label: create-plotnine-comparisons
+#| echo: false
+#| output: asis
+
+plot.save("README_files/sweref.png", width=6, height=5, dpi=100, verbose=False)
+
+gdf = gdf.to_crs("OGC:CRS84")
+
+plot_crs84 = (
+    ggplot(gdf, aes(fill="some_value"))
+    + geom_map(show_legend=False)
+    + coord_fixed(ratio=1.96)
+    + scale_fill_cmap("YlGnBu")
+    + theme(
+        axis_ticks=element_blank(),
+        panel_background=element_rect(fill="white"),
+        axis_text_x=element_blank(),
+        axis_text_y=element_blank(),
+    )
+)
+
+plot_crs84.save("README_files/crs84.png", width=6, height=5, dpi=100, verbose=False)
+
+print("| SWEREF 99 TM | OGC:CRS84 |")
+print("|---|---|")
+print("| ![](README_files/sweref.png) | ![](README_files/crs84.png) |")
+```
+
+## Additional map data
+
+Larger datasets including geometries for electoral districts, RegSO, and DeSO
+can be manually fetched. Once downloaded the files are cached for efficient
+reuse.
+
+```{python}
+#| label: extra-map-data
+
+districts = swemaps.fetch_map("valdistrikt_2022")
+districts
+```
