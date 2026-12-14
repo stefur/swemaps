@@ -11,7 +11,7 @@ from pyarrow import Table
 
 from swemaps.utils import MapNotFound, fetch_map, get_path
 
-map_shapes = [("lan", (21, 3)), ("kommun", (290, 3)), ("fa", (71, 12))]
+map_shapes = [("lan", (21, 3)), ("kommun", (290, 3)), ("fa", (71, 6))]
 
 
 @pytest.mark.parametrize("map_type, shape", map_shapes)
