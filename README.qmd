@@ -16,7 +16,7 @@ The parquets have been created from files published by:
   Growth](https://tillvaxtverket.se/tillvaxtverket/statistikochanalys/statistikomregionalutveckling/regionalaindelningar/faregioner.1799.html)
 
 - [Swedish Election
-  Authority](https://www.val.se/valresultat/riksdag-region-och-kommun/2022/radata-och-statistik.html)
+  Authority](https://www.val.se/valresultat-och-statistik/statistik-och-data)
 
 The map data includes counties, municipalities, electoral districts and FA
 regions. The original geometries have been transformed from SWEREF 99 TM
