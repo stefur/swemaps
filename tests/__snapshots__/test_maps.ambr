@@ -71122,7 +71122,7 @@
           'type': 'MultiPolygon',
         }),
         'properties': dict({
-          'lan': 'Stockholms',
+          'lan': 'Stockholms län',
           'lan_kod': '01',
         }),
         'type': 'Feature',
@@ -71570,7 +71570,7 @@
           'type': 'MultiPolygon',
         }),
         'properties': dict({
-          'lan': 'Uppsala',
+          'lan': 'Uppsala län',
           'lan_kod': '03',
         }),
         'type': 'Feature',
@@ -71978,7 +71978,7 @@
           'type': 'MultiPolygon',
         }),
         'properties': dict({
-          'lan': 'Södermanlands',
+          'lan': 'Södermanlands län',
           'lan_kod': '04',
         }),
         'type': 'Feature',
@@ -72510,7 +72510,7 @@
           'type': 'MultiPolygon',
         }),
         'properties': dict({
-          'lan': 'Östergötlands',
+          'lan': 'Östergötlands län',
           'lan_kod': '05',
         }),
         'type': 'Feature',
@@ -73110,7 +73110,7 @@
           'type': 'MultiPolygon',
         }),
         'properties': dict({
-          'lan': 'Jönköpings',
+          'lan': 'Jönköpings län',
           'lan_kod': '06',
         }),
         'type': 'Feature',
@@ -73598,7 +73598,7 @@
           'type': 'MultiPolygon',
         }),
         'properties': dict({
-          'lan': 'Kronobergs',
+          'lan': 'Kronobergs län',
           'lan_kod': '07',
         }),
         'type': 'Feature',
@@ -74366,7 +74366,7 @@
           'type': 'MultiPolygon',
         }),
         'properties': dict({
-          'lan': 'Kalmar',
+          'lan': 'Kalmar län',
           'lan_kod': '08',
         }),
         'type': 'Feature',
@@ -74698,7 +74698,7 @@
           'type': 'MultiPolygon',
         }),
         'properties': dict({
-          'lan': 'Gotlands',
+          'lan': 'Gotlands län',
           'lan_kod': '09',
         }),
         'type': 'Feature',
@@ -75022,7 +75022,7 @@
           'type': 'MultiPolygon',
         }),
         'properties': dict({
-          'lan': 'Blekinge',
+          'lan': 'Blekinge län',
           'lan_kod': '10',
         }),
         'type': 'Feature',
@@ -75642,7 +75642,7 @@
           'type': 'MultiPolygon',
         }),
         'properties': dict({
-          'lan': 'Skåne',
+          'lan': 'Skåne län',
           'lan_kod': '12',
         }),
         'type': 'Feature',
@@ -76166,7 +76166,7 @@
           'type': 'MultiPolygon',
         }),
         'properties': dict({
-          'lan': 'Hallands',
+          'lan': 'Hallands län',
           'lan_kod': '13',
         }),
         'type': 'Feature',
@@ -78082,7 +78082,7 @@
           'type': 'MultiPolygon',
         }),
         'properties': dict({
-          'lan': 'Västra Götalands',
+          'lan': 'Västra Götalands län',
           'lan_kod': '14',
         }),
         'type': 'Feature',
@@ -78598,7 +78598,7 @@
           'type': 'MultiPolygon',
         }),
         'properties': dict({
-          'lan': 'Värmlands',
+          'lan': 'Värmlands län',
           'lan_kod': '17',
         }),
         'type': 'Feature',
@@ -79010,7 +79010,7 @@
           'type': 'MultiPolygon',
         }),
         'properties': dict({
-          'lan': 'Örebro',
+          'lan': 'Örebro län',
           'lan_kod': '18',
         }),
         'type': 'Feature',
@@ -79342,7 +79342,7 @@
           'type': 'MultiPolygon',
         }),
         'properties': dict({
-          'lan': 'Västmanlands',
+          'lan': 'Västmanlands län',
           'lan_kod': '19',
         }),
         'type': 'Feature',
@@ -79900,7 +79900,7 @@
           'type': 'MultiPolygon',
         }),
         'properties': dict({
-          'lan': 'Dalarnas',
+          'lan': 'Dalarnas län',
           'lan_kod': '20',
         }),
         'type': 'Feature',
@@ -80312,7 +80312,7 @@
           'type': 'MultiPolygon',
         }),
         'properties': dict({
-          'lan': 'Gävleborgs',
+          'lan': 'Gävleborgs län',
           'lan_kod': '21',
         }),
         'type': 'Feature',
@@ -80776,7 +80776,7 @@
           'type': 'MultiPolygon',
         }),
         'properties': dict({
-          'lan': 'Västernorrlands',
+          'lan': 'Västernorrlands län',
           'lan_kod': '22',
         }),
         'type': 'Feature',
@@ -81410,7 +81410,7 @@
           'type': 'MultiPolygon',
         }),
         'properties': dict({
-          'lan': 'Jämtlands',
+          'lan': 'Jämtlands län',
           'lan_kod': '23',
         }),
         'type': 'Feature',
@@ -81938,7 +81938,7 @@
           'type': 'MultiPolygon',
         }),
         'properties': dict({
-          'lan': 'Västerbottens',
+          'lan': 'Västerbottens län',
           'lan_kod': '24',
         }),
         'type': 'Feature',
@@ -82988,7 +82988,7 @@
           'type': 'MultiPolygon',
         }),
         'properties': dict({
-          'lan': 'Norrbottens',
+          'lan': 'Norrbottens län',
           'lan_kod': '25',
         }),
         'type': 'Feature',
