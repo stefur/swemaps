@@ -14,7 +14,7 @@ The parquets have been created from files published by:
   Growth](https://tillvaxtverket.se/tillvaxtverket/statistikochanalys/statistikomregionalutveckling/regionalaindelningar/faregioner.1799.html)
 
 - [Swedish Election
-  Authority](https://www.val.se/valresultat/riksdag-region-och-kommun/2022/radata-och-statistik.html)
+  Authority](https://www.val.se/valresultat-och-statistik/statistik-och-data)
 
 The map data includes counties, municipalities, electoral districts and
 FA regions. The original geometries have been transformed from SWEREF 99
@@ -55,17 +55,17 @@ can plot.
     │ ---            ┆ ---        │
     │ str            ┆ i64        │
     ╞════════════════╪════════════╡
-    │ Upplands Väsby ┆ 894        │
-    │ Vallentuna     ┆ 191        │
-    │ Österåker      ┆ 463        │
-    │ Värmdö         ┆ 487        │
-    │ Järfälla       ┆ 251        │
+    │ Upplands Väsby ┆ 495        │
+    │ Vallentuna     ┆ 541        │
+    │ Österåker      ┆ 577        │
+    │ Värmdö         ┆ 938        │
+    │ Järfälla       ┆ 817        │
     │ …              ┆ …          │
-    │ Luleå          ┆ 853        │
-    │ Piteå          ┆ 785        │
-    │ Boden          ┆ 727        │
-    │ Haparanda      ┆ 346        │
-    │ Kiruna         ┆ 214        │
+    │ Luleå          ┆ 759        │
+    │ Piteå          ┆ 113        │
+    │ Boden          ┆ 753        │
+    │ Haparanda      ┆ 129        │
+    │ Kiruna         ┆ 434        │
     └────────────────┴────────────┘
 
 Use Plotly to create a choropleth using the dataframe and GeoJSON
@@ -107,7 +107,10 @@ print(kommuner.schema)
 
     kommun_kod: string
     kommun: string
-    geometry: extension<geoarrow.wkb<WkbType>>
+    geometry: binary
+      -- field metadata --
+      ARROW:extension:metadata: '{}'
+      ARROW:extension:name: 'geoarrow.wkb'
     -- schema metadata --
     geo: '{"version":"2.0.0","primary_column":"geometry","columns":{"geometry' + 118
     description: 'Simple municipality boundaries of Sweden, suitable for them' + 10
@@ -148,7 +151,9 @@ skane = px.choropleth(
     title="Skåne municipalities",
 )
 
-skane.update_layout(coloraxis_colorbar=dict(len=0.3, thickness=15), margin=dict(l=20, r=20, t=40, b=20))
+skane.update_layout(
+    coloraxis_colorbar=dict(len=0.3, thickness=15), margin=dict(l=20, r=20, t=40, b=20)
+)
 
 skane.show()
 ```
@@ -168,12 +173,19 @@ gdf = gpd.read_parquet(swemaps.get_path("lan"))
 print(gdf.head())
 ```
 
-      lan_kod            lan                                           geometry
-    0      01     Stockholms  MULTIPOLYGON (((17.24034 59.24219, 17.28475 59...
-    1      03        Uppsala  POLYGON ((17.36606 59.61224, 17.35475 59.60292...
-    2      04  Södermanlands  POLYGON ((15.95815 58.96497, 15.8613 58.99856,...
-    3      05  Östergötlands  POLYGON ((14.93369 58.13112, 14.89472 58.08986...
-    4      06     Jönköpings  POLYGON ((14.98311 57.9345, 15.00458 57.89598,...
+      lan_kod                lan  \
+    0      01     Stockholms län   
+    1      03        Uppsala län   
+    2      04  Södermanlands län   
+    3      05  Östergötlands län   
+    4      06     Jönköpings län   
+
+                                                geometry  
+    0  MULTIPOLYGON (((17.24034 59.24219, 17.28475 59...  
+    1  POLYGON ((17.36606 59.61224, 17.35475 59.60292...  
+    2  POLYGON ((15.95815 58.96497, 15.8613 58.99856,...  
+    3  POLYGON ((14.93369 58.13112, 14.89472 58.08986...  
+    4  POLYGON ((14.98311 57.9345, 15.00458 57.89598,...  
 
 And we can also have a quick look.
 
@@ -231,8 +243,40 @@ DeSO can be manually fetched. Once downloaded the files are cached for
 efficient reuse.
 
 ``` python
-districts = swemaps.fetch_map("valdistrikt_2022")
+districts = swemaps.fetch_map("valdistrikt_2026")
 districts
 ```
 
-    PosixPath('/home/stefur/.cache/swemaps-data/main/valdistrikt_2022.parquet')
+    PosixPath('/home/stefur/.cache/swemaps-data/main/valdistrikt_2026.parquet')
+
+``` python
+print(gpd.read_parquet(districts).head())
+```
+
+      valdistrikt_kod   valdistrikt lan_kod       lan riksdagsvalkrets_kod  \
+    0        10820101       Högadal      10  Blekinge                   10   
+    1        10820102  Prästslätten      10  Blekinge                   10   
+    2        10820103   Stadsporten      10  Blekinge                   10   
+    3        10820104        Torget      10  Blekinge                   10   
+    4        10820105    Österslätt      10  Blekinge                   10   
+
+      riksdagsvalkrets kommun_kod     kommun kommunvalkrets_kod kommunvalkrets  \
+    0     Blekinge län       1082  Karlshamn             108200      Karlshamn   
+    1     Blekinge län       1082  Karlshamn             108200      Karlshamn   
+    2     Blekinge län       1082  Karlshamn             108200      Karlshamn   
+    3     Blekinge län       1082  Karlshamn             108200      Karlshamn   
+    4     Blekinge län       1082  Karlshamn             108200      Karlshamn   
+
+      region_kod           region regionvalkrets_kod     regionvalkrets  \
+    0         10  Region Blekinge               1003  Karlshamnskretsen   
+    1         10  Region Blekinge               1003  Karlshamnskretsen   
+    2         10  Region Blekinge               1003  Karlshamnskretsen   
+    3         10  Region Blekinge               1003  Karlshamnskretsen   
+    4         10  Region Blekinge               1003  Karlshamnskretsen   
+
+                                                geometry  
+    0  MULTIPOLYGON (((14.85141 56.18981, 14.85116 56...  
+    1  MULTIPOLYGON (((14.86956 56.19034, 14.86934 56...  
+    2  MULTIPOLYGON (((14.85567 56.17799, 14.85531 56...  
+    3  MULTIPOLYGON (((14.86623 56.17362, 14.86579 56...  
+    4  MULTIPOLYGON (((14.86929 56.16987, 14.86901 56...  

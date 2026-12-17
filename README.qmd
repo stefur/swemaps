@@ -262,6 +262,12 @@ reuse.
 ```{python}
 #| label: extra-map-data
 
-districts = swemaps.fetch_map("valdistrikt_2022")
+districts = swemaps.fetch_map("valdistrikt_2026")
 districts
+```
+
+
+```{python}
+#| label: districts
+print(gpd.read_parquet(districts).head())
 ```

@@ -12,7 +12,14 @@ if TYPE_CHECKING:
     import pyarrow as pa
 
 BuiltinMap = Literal["lan", "kommun", "fa"]
-ExtraMap = Literal["valdistrikt_2022", "regso", "deso"]
+ExtraMap = Literal[
+    "valdistrikt_2022",
+    "valdistrikt_2026",
+    "regso_2018",
+    "regso_2025",
+    "deso_2018",
+    "deso_2025",
+]
 
 
 class MapNotFound(Exception):
